@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BD-ITEC | Bangladesh IT-engineers Examination Center</title>
+  
+  <!-- Google Fonts - Inter for modern, clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- TailwindCSS v4 via CDN -->
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  
+  <!-- Custom Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            },
+            surface: {
+              DEFAULT: '#ffffff',
+              elevated: '#f8fafc',
+              disabled: '#f1f5f9'
+            },
+            accent: {
+              success: '#10b981',
+              warning: '#f59e0b',
+              error: '#ef4444'
+            }
+          },
+          boxShadow: {
+            'material': '0 2px 4px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.08)',
+            'material-hover': '0 4px 8px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.12)',
+            'material-lg': '0 8px 16px rgba(0,0,0,0.06), 0 16px 48px rgba(0,0,0,0.10)'
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.4s ease-out',
+            'slide-up': 'slideUp 0.5s ease-out',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' }
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* Base styles & resets */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+      color: #1e293b;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    
+    /* Material Design card hover effect */
+    .card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform, box-shadow;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--tw-shadow-material-hover);
+    }
+    
+    /* Button ripple effect base */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    
+    /* Announcement banner pulse */
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
+    }
+    .announcement-pulse {
+      animation: gentlePulse 2.5s infinite;
+    }
+    
+    /* Navigation active indicator */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: #4f46e5;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 70%;
+    }
+    
+    /* Level badge styling */
+    .level-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      border-radius: 9999px;
+    }
+    .level-badge::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+      border-radius: inherit;
+      z-index: -1;
+      opacity: 0.2;
+      filter: blur(4px);
+    }
+    
+    /* Country flags placeholder styling */
+    .country-flag {
+      width: 32px;
+      height: 24px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #475569;
+      border: 1px solid #94a3b8;
+    }
+    
+    /* Loading skeleton animation */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 8px;
+    }
+    
+    /* Mobile menu transition */
+    #mobile-menu {
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    #mobile-menu.open {
+      max-height: 500px;
+      opacity: 1;
+    }
+    
+    /* Focus visible for accessibility */
+    :focus-visible {
+      outline: 2px solid #6366f1;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    
+    /* Print styles */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; color: black; }
+      .card { box-shadow: none; border: 1px solid #e2e8f0; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  
+  <!-- Skip to content link for accessibility -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary-600 text-white px-4 py-2 rounded-lg z-50">
+    Skip to main content
+  </a>
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white font-bold text-lg shadow-material">
+            BD
+          </div>
+          <div>
+            <h1 class="text-lg font-semibold text-slate-800 leading-tight">BD-ITEC</h1>
+            <p class="text-xs text-slate-500 -mt-0.5">IT Engineers Examination Center</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-1" aria-label="Main navigation">
+          <a href="#" class="nav-link active px-3 py-2 text-sm font-medium text-primary-700">Home</a>
+          <a href="#about" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 hover:text-primary-600">About ITEE</a>
+          <a href="#exams" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 hover:text-primary-600">Examinations</a>
+          <a href="#registration" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 hover:text-primary-600">Registration</a>
+          <a href="#contact" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 hover:text-primary-600">Contact</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="hidden md:flex items-center space-x-3">
+          <a href="http://registration.bditec.gov.bd/" target="_blank" 
+             class="btn px-4 py-2 text-sm font-medium text-primary-700 bg-primary-50 rounded-lg hover:bg-primary-100 transition-colors">
+            Student Portal
+          </a>
+          <a href="#registration" 
+             class="btn px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 shadow-material hover:shadow-material-hover transition-all">
+            Register Now
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-500" 
+                aria-label="Toggle menu" aria-expanded="false">
+          <div class="w-6 h-0.5 bg-current mb-1.5 rounded-full"></div>
+          <div class="w-6 h-0.5 bg-current mb-1.5 rounded-full"></div>
+          <div class="w-6 h-0.5 bg-current rounded-full"></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-menu" class="md:hidden border-t border-slate-200 bg-white">
+      <div class="px-4 py-3 space-y-1">
+        <a href="#" class="block px-3 py-2 text-base font-medium text-primary-700 bg-primary-50 rounded-lg">Home</a>
+        <a href="#about" class="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-lg">About ITEE</a>
+        <a href="#exams" class="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-lg">Examinations</a>
+        <a href="#registration" class="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-lg">Registration</a>
+        <a href="#contact" class="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-lg">Contact</a>
+        <div class="pt-3 mt-3 border-t border-slate-200 space-y-2">
+          <a href="http://registration.bditec.gov.bd/" target="_blank" 
+             class="block w-full text-center px-4 py-2 text-sm font-medium text-primary-700 bg-primary-50 rounded-lg">
+            Student Portal
+          </a>
+          <a href="#registration" 
+             class="block w-full text-center px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg">
+            Register Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-primary-50 via-white to-slate-50 py-16 sm:py-24">
+      <div class="absolute inset-0 opacity-30">
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-primary-200 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-200 rounded-full blur-3xl"></div>
+      </div>
+      
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-flex items-center px-4 py-2 rounded-full bg-primary-100 text-primary-800 text-sm font-medium mb-6 announcement-pulse">
+          <span class="w-2 h-2 bg-primary-500 rounded-full mr-2 animate-pulse"></span>
+          Next Exam: April 25, 2026
+        </div>
+        
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight">
+          Advance Your IT Career with
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-indigo-600">Internationally Recognized</span>
+          Certification
+        </h1>
+        
+        <p class="max-w-3xl mx-auto text-lg sm:text-xl text-slate-600 mb-10">
+          Bangladesh IT-engineers Examination Center (BD-ITEC) conducts the national-level ITEE certification, 
+          mutually recognized across 13 Asian countries.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#registration" class="btn w-full sm:w-auto px-8 py-4 text-base font-semibold text-white bg-primary-600 rounded-xl hover:bg-primary-700 shadow-material-lg hover:shadow-material-hover transition-all">
+            Register for Exam
+          </a>
+          <a href="#exams" class="btn w-full sm:w-auto px-8 py-4 text-base font-semibold text-primary-700 bg-white border-2 border-primary-200 rounded-xl hover:border-primary-400 hover:bg-primary-50 transition-all">
+            Explore Exams
+          </a>
+        </div>
+        
+        <!-- Trust badges -->
+        <div class="mt-16 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500">
+          <div class="flex items-center">
+            <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center mr-2 text-slate-600 font-bold">🌏</div>
+            <span>13 Asian Countries</span>
+          </div>
+          <div class="flex items-center">
+            <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center mr-2 text-slate-600 font-bold">🎓</div>
+            <span>600K+ Applicants</span>
+          </div>
+          <div class="flex items-center">
+            <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center mr-2 text-slate-600 font-bold">✅</div>
+            <span>ISO Certified</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Announcement Banner -->
+    <section class="bg-gradient-to-r from-primary-600 to-indigo-700 text-white py-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <p class="font-medium">
+            🎓 <strong>Free Online Training:</strong> 30-hour program for Level-2 FE examinees starts October 4, 2025
+          </p>
+          <a href="#training" class="btn px-4 py-2 bg-white text-primary-700 font-medium rounded-lg hover:bg-primary-50 transition-colors text-sm whitespace-nowrap">
+            Learn More →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About ITEE Section -->
+    <section id="about" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="space-y-6">
+            <div class="inline-flex items-center px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-sm font-medium">
+              About ITEE
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">
+              What is <span class="text-primary-600">ITEE</span>?
+            </h2>
+            <p class="text-lg text-slate-600">
+              ITEE (Information Technology Engineers Examination) is a national-level IT certification governed by IPA, Japan. 
+              It's one of Asia's largest professional IT qualifications with approximately 600,000 applicants annually.
+            </p>
+            <p class="text-slate-600">
+              Conducted simultaneously across all ITPEC member countries with identical questions and timing, 
+              ensuring global standardization and recognition of your IT expertise.
+            </p>
+            
+            <div class="grid grid-cols-2 gap-4 pt-4">
+              <div class="card p-4 rounded-xl bg-surface-elevated border border-slate-200">
+                <div class="text-2xl font-bold text-primary-600 mb-1">2x</div>
+                <div class="text-sm text-slate-600">Exams per year</div>
+              </div>
+              <div class="card p-4 rounded-xl bg-surface-elevated border border-slate-200">
+                <div class="text-2xl font-bold text-primary-600 mb-1">13</div>
+                <div class="text-sm text-slate-600">Member countries</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="relative">
+            <div class="card rounded-2xl overflow-hidden shadow-material-lg border border-slate-200">
+              <img 
+                src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80" 
+                alt="IT professionals collaborating" 
+                class="w-full h-64 sm:h-80 object-cover"
+                loading="lazy"
+              />
+              <div class="p-6 bg-white">
+                <h3 class="font-semibold text-slate-800 mb-2">Mutual Recognition Agreement</h3>
+                <p class="text-sm text-slate-600">
+                  ITEE certification is mutually recognized across China, Japan, India, Singapore, South Korea, 
+                  Bangladesh, and 8 other Asian nations.
+                </p>
+              </div>
+            </div>
+            
+            <!-- Decorative elements -->
+            <div class="absolute -top-4 -right-4 w-24 h-24 bg-primary-100 rounded-full opacity-50 blur-2xl"></div>
+            <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-indigo-100 rounded-full opacity-50 blur-2xl"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Levels Section -->
+    <section id="exams" class="py-16 sm:py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <div class="inline-flex items-center px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-sm font-medium mb-4">
+            Examination Levels
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+            Choose Your Certification Path
+          </h2>
+          <p class="text-lg text-slate-600">
+            Four progressive levels designed for different career stages, from beginners to advanced IT specialists.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Level 1 -->
+          <article class="card group bg-white rounded-2xl p-6 border border-slate-200 shadow-material hover:border-primary-300">
+            <div class="flex items-center justify-between mb-4">
+              <span class="level-badge px-3 py-1 text-xs bg-white text-primary-700 border border-primary-200">Level 1</span>
+              <span class="text-2xl font-bold text-slate-300 group-hover:text-primary-200 transition-colors">01</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">IT Passport (IP)</h3>
+            <p class="text-slate-600 text-sm mb-4">
+              Ideal for non-IT professionals and graduates seeking foundational IT knowledge and international recognition.
+            </p>
+            <ul class="space-y-2 text-sm text-slate-600 mb-6">
+              <li class="flex items-start">
+                <span class="text-primary-500 mr-2 mt-0.5">✓</span>
+                <span>Basic IT literacy</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-primary-500 mr-2 mt-0.5">✓</span>
+                <span>Business fundamentals</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-primary-500 mr-2 mt-0.5">✓</span>
+                <span>No prerequisites</span>
+              </li>
+            </ul>
+            <a href="#registration" class="inline-flex items-center text-primary-600 font-medium text-sm hover:text-primary-700 group/btn">
+              Register for IP
+              <span class="ml-1 transform group-hover/btn:translate-x-1 transition-transform">→</span>
+            </a>
+          </article>
+
+          <!-- Level 2 -->
+          <article class="card group bg-white rounded-2xl p-6 border-2 border-primary-300 shadow-material-lg relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-primary-600 text-white text-xs font-medium px-3 py-1 rounded-bl-lg">
+              Popular
+            </div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="level-badge px-3 py-1 text-xs bg-primary-600 text-white">Level 2</span>
+              <span class="text-2xl font-bold text-primary-600">02</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">Fundamental IT Engineer (FE)</h3>
+            <p class="text-slate-600 text-sm mb-4">
+              For IT professionals, graduates, and final-year CSE/IT students building core engineering competencies.
+            </p>
+            <ul class="space-y-2 text-sm text-slate-600 mb-6">
+              <li class="flex items-start">
+                <span class="text-primary-500 mr-2 mt-0.5">✓</span>
+                <span>Programming fundamentals</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-primary-500 mr-2 mt-0.5">✓</span>
+                <span>System architecture</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-primary-500 mr-2 mt-0.5">✓</span>
+                <span>Free training available</span>
+              </li>
+            </ul>
+            <a href="#registration" class="inline-flex items-center text-primary-600 font-semibold text-sm hover:text-primary-700 group/btn">
+              Register for FE
+              <span class="ml-1 transform group-hover/btn:translate-x-1 transition-transform">→</span>
+            </a>
+          </article>
+
+          <!-- Level 3 -->
+          <article class="card group bg-white rounded-2xl p-6 border border-slate-200 shadow-material hover:border-primary-300">
+            <div class="flex items-center justify-between mb-4">
+              <span class="level-badge px-3 py-1 text-xs bg-white text-primary-700 border border-primary-200">Level 3</span>
+              <span class="text-2xl font-bold text-slate-300 group-hover:text-primary-200 transition-colors">03</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">Applied IT Engineer (AP)</h3>
+            <p class="text-slate-600 text-sm mb-4">
+              Designed for experienced IT professionals seeking advanced technical and management expertise.
+            </p>
+            <ul class="space-y-2 text-sm text-slate-600 mb-6">
+              <li class="flex items-start">
+                <span class="text-primary-500 mr-2 mt-0.5">✓</span>
+                <span>Advanced system design</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-primary-500 mr-2 mt-0.5">✓</span>
+                <span>Project management</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-primary-500 mr-2 mt-0.5">✓</span>
+                <span>Requires FE certification</span>
+              </li>
+            </ul>
+            <a href="#registration" class="inline-flex items-center text-primary-600 font-medium text-sm hover:text-primary-700 group/btn">
+              Learn More
+              <span class="ml-1 transform group-hover/btn:translate-x-1 transition-transform">→</span>
+            </a>
+          </article>
+
+          <!-- Level 4 -->
+          <article class="card group bg-white rounded-2xl p-6 border border-slate-200 shadow-material hover:border-primary-300">
+            <div class="flex items-center justify-between mb-4">
+              <span class="level-badge px-3 py-1 text-xs bg-white text-primary-700 border border-primary-200">Level 4</span>
+              <span class="text-2xl font-bold text-slate-300 group-hover:text-primary-200 transition-colors">04</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">Advanced Exam (AE)</h3>
+            <p class="text-slate-600 text-sm mb-4">
+              For domain experts pursuing specialization in areas like security, AI, or enterprise architecture.
+            </p>
+            <ul class="space-y-2 text-sm text-slate-600 mb-6">
+              <li class="flex items-start">
+                <span class="text-primary-500 mr-2 mt-0.5">✓</span>
+                <span>Domain specialization</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-primary-500 mr-2 mt-0.5">✓</span>
+                <span>Strategic leadership</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-primary-500 mr-2 mt-0.5">✓</span>
+                <span>AP certification required</span>
+              </li>
+            </ul>
+            <a href="#registration" class="inline-flex items-center text-primary-600 font-medium text-sm hover:text-primary-700 group/btn">
+              Learn More
+              <span class="ml-1 transform group-hover/btn:translate-x-1 transition-transform">→</span>
+            </a>
+          </article>
+        </div>
+
+        <!-- Bangladesh specific note -->
+        <div class="mt-12 p-6 bg-primary-50 rounded-2xl border border-primary-200 max-w-4xl mx-auto">
+          <div class="flex items-start">
+            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold mr-4">
+              BD
+            </div>
+            <div>
+              <h4 class="font-semibold text-slate-800 mb-1">Currently Offered in Bangladesh</h4>
+              <p class="text-slate-600 text-sm">
+                BD-ITEC currently conducts <strong>Level-1 (IT Passport)</strong> and <strong>Level-2 (Fundamental IT Engineer)</strong> examinations. 
+                Higher levels will be introduced based on demand and infrastructure development.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Training & Registration Section -->
+    <section id="registration" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12">
+          
+          <!-- Training Program -->
+          <div id="training" class="space-y-6">
+            <div class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-sm font-medium">
+              🎓 Free Training Program
+            </div>
+            <h2 class="text-3xl font-bold text-slate-900">
+              Prepare with Expert-Led Training
+            </h2>
+            <p class="text-lg text-slate-600">
+              Enhance your exam readiness with our comprehensive online training program, designed by certified instructors.
+            </p>
+            
+            <div class="card p-6 rounded-2xl bg-gradient-to-br from-emerald-50 to-white border border-emerald-200">
+              <div class="flex items-start">
+                <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-lg mr-4">
+                  FE
+                </div>
+                <div>
+                  <h3 class="font-semibold text-slate-800 mb-1">Level-2 FE Online Training</h3>
+                  <p class="text-slate-600 text-sm mb-3">
+                    30-hour intensive program covering all exam domains with practice tests and mentor support.
+                  </p>
+                  <div class="flex flex-wrap gap-3 text-sm">
+                    <span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full font-medium">Starts: Oct 4, 2025</span>
+                    <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-full">Free for registered candidates</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+              <div class="card p-4 rounded-xl bg-surface-elevated border border-slate-200 text-center">
+                <div class="text-3xl font-bold text-primary-600 mb-1">30h</div>
+                <div class="text-sm text-slate-600">Course Duration</div>
+              </div>
+              <div class="card p-4 rounded-xl bg-surface-elevated border border-slate-200 text-center">
+                <div class="text-3xl font-bold text-primary-600 mb-1">100%</div>
+                <div class="text-sm text-slate-600">Online Access</div>
+              </div>
+            </div>
+            
+            <a href="http://registration.bditec.gov.bd/" target="_blank" 
+               class="btn inline-flex items-center px-6 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 shadow-material hover:shadow-material-hover transition-all">
+              Access Training Portal
+              <span class="ml-2">↗</span>
+            </a>
+          </div>
+          
+          <!-- Registration CTA -->
+          <div class="card p-8 rounded-3xl bg-gradient-to-br from-primary-600 to-indigo-700 text-white shadow-material-lg">
+            <h3 class="text-2xl font-bold mb-4">Ready to Advance Your Career?</h3>
+            <p class="text-primary-100 mb-6">
+              Registration for the next ITEE examination (April 25, 2026) is now open. Secure your spot today.
+            </p>
+            
+            <div class="space-y-4 mb-8">
+              <div class="flex items-center">
+                <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center mr-3 text-sm font-bold">1</div>
+                <span class="text-primary-50">Create your account on the registration portal</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center mr-3 text-sm font-bold">2</div>
+                <span class="text-primary-50">Select your exam level and preferred center</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center mr-3 text-sm font-bold">3</div>
+                <span class="text-primary-50">Complete payment and receive confirmation</span>
+              </div>
+            </div>
+            
+            <div class="bg-white/10 rounded-2xl p-4 mb-6">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-primary-100">Registration Deadline</span>
+                <span class="font-bold text-white">March 31, 2026</span>
+              </div>
+            </div>
+            
+            <a href="http://registration.bditec.gov.bd/" target="_blank" 
+               class="btn w-full flex items-center justify-center px-6 py-4 bg-white text-primary-700 font-semibold rounded-xl hover:bg-primary-50 transition-all shadow-lg">
+              Register Now at registration.bditec.gov.bd
+              <span class="ml-2 text-lg">→</span>
+            </a>
+            
+            <p class="text-xs text-primary-200 mt-4 text-center">
+              Need help? Contact our support team at info@bditec.gov.bd
+            </p>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- E-Learning & Resources -->
+    <section class="py-16 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-slate-900 mb-4">Learning Resources</h2>
+          <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+            Access free study materials, syllabus guides, and practice resources to prepare for your ITEE certification.
+          </p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+          <a href="#" class="card group block p-6 bg-white rounded-2xl border border-slate-200 shadow-material hover:border-primary-300">
+            <div class="w-14 h-14 rounded-2xl bg-primary-100 flex items-center justify-center mb-4 text-primary-700 font-bold text-xl group-hover:scale-110 transition-transform">
+              📚
+            </div>
+            <h3 class="font-semibold text-slate-800 mb-2 group-hover:text-primary-600 transition-colors">Syllabus & Guidelines</h3>
+            <p class="text-sm text-slate-600">
+              Download official exam syllabi, topic breakdowns, and preparation guidelines for all levels.
+            </p>
+          </a>
+          
+          <a href="#" class="card group block p-6 bg-white rounded-2xl border border-slate-200 shadow-material hover:border-primary-300">
+            <div class="w-14 h-14 rounded-2xl bg-primary-100 flex items-center justify-center mb-4 text-primary-700 font-bold text-xl group-hover:scale-110 transition-transform">
+              💻
+            </div>
+            <h3 class="font-semibold text-slate-800 mb-2 group-hover:text-primary-600 transition-colors">E-Learning Portal</h3>
+            <p class="text-sm text-slate-600">
+              Access video lectures, interactive modules, and self-paced courses designed by industry experts.
+            </p>
+          </a>
+          
+          <a href="#" class="card group block p-6 bg-white rounded-2xl border border-slate-200 shadow-material hover:border-primary-300">
+            <div class="w-14 h-14 rounded-2xl bg-primary-100 flex items-center justify-center mb-4 text-primary-700 font-bold text-xl group-hover:scale-110 transition-transform">
+              ❓
+            </div>
+            <h3 class="font-semibold text-slate-800 mb-2 group-hover:text-primary-600 transition-colors">Practice Tests</h3>
+            <p class="text-sm text-slate-600">
+              Take timed mock exams with instant feedback to assess your readiness and identify areas for improvement.
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-slate-900 text-slate-300 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white font-bold text-lg">
+              BD
+            </div>
+            <div>
+              <h3 class="text-white font-semibold">BD-ITEC</h3>
+              <p class="text-xs text-slate-400">Bangladesh IT-engineers Examination Center</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 mb-4">
+            Empowering IT professionals in Bangladesh with internationally recognized certifications since 2013.
+          </p>
+          <div class="flex space-x-3">
+            <a href="#" class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center hover:bg-primary-600 transition-colors" aria-label="Facebook">
+              <span class="text-sm font-bold">f</span>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center hover:bg-primary-600 transition-colors" aria-label="Twitter">
+              <span class="text-sm font-bold">𝕏</span>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center hover:bg-primary-600 transition-colors" aria-label="LinkedIn">
+              <span class="text-sm font-bold">in</span>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#about" class="hover:text-white transition-colors">About ITEE</a></li>
+            <li><a href="#exams" class="hover:text-white transition-colors">Examination Levels</a></li>
+            <li><a href="#registration" class="hover:text-white transition-colors">Registration</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Syllabus & Resources</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Results & Certificates</a></li>
+          </ul>
+        </div>
+        
+        <!-- Support -->
+        <div>
+          <h4 class="text-white font-semibold mb-4">Support</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white transition-colors">FAQs</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Contact Support</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Exam Centers</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+          </ul>
+        </div>
+        
+        <!-- Contact -->
+        <div>
+          <h4 class="text-white font-semibold mb-4">Contact Us</h4>
+          <address class="not-italic text-sm space-y-3">
+            <div class="flex items-start">
+              <span class="mr-2 mt-0.5">📍</span>
+              <span>
+                Bangladesh Computer Council (BCC)<br>
+                ICT Tower, Agargaon<br>
+                Dhaka-1207, Bangladesh
+              </span>
+            </div>
+            <div class="flex items-center">
+              <span class="mr-2">📞</span>
+              <span>02-55006847, 01857321122</span>
+            </div>
+            <div class="flex items-center">
+              <span class="mr-2">✉️</span>
+              <a href="mailto:info@bditec.gov.bd" class="hover:text-white transition-colors">info@bditec.gov.bd</a>
+            </div>
+          </address>
+        </div>
+      </div>
+      
+      <!-- Bottom Bar -->
+      <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+        <p>© 2020-2026 Bangladesh IT-engineers Examination Center (BD-ITEC). All rights reserved.</p>
+        <p>
+          Developed & Maintained by: 
+          <a href="#" class="text-primary-400 hover:text-primary-300 transition-colors">raj IT Solutions Ltd.</a> 
+          (ISO 9001:2015 Certified)
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="back-to-top" 
+          class="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-primary-600 text-white shadow-material-lg flex items-center justify-center hover:bg-primary-700 transition-all opacity-0 invisible translate-y-4 z-30"
+          aria-label="Back to top">
+    <span class="text-xl font-bold">↑</span>
+  </button>
+
+  <!-- Vanilla JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      mobileMenuBtn.addEventListener('click', function() {
+        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', !isExpanded);
+        mobileMenu.classList.toggle('open');
+        
+        // Animate hamburger to X
+        const lines = this.querySelectorAll('div');
+        if (!isExpanded) {
+          lines[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+          lines[1].style.opacity = '0';
+          lines[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+        } else {
+          lines[0].style.transform = 'none';
+          lines[1].style.opacity = '1';
+          lines[2].style.transform = 'none';
+        }
+      });
+      
+      // Close mobile menu when clicking a link
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          const lines = mobileMenuBtn.querySelectorAll('div');
+          lines[0].style.transform = 'none';
+          lines[1].style.opacity = '1';
+          lines[2].style.transform = 'none';
+        });
+      });
+      
+      // Back to top button
+      const backToTopBtn = document.getElementById('back-to-top');
+      
+      window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 400) {
+          backToTopBtn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+          backToTopBtn.classList.add('opacity-100', 'visible', 'translate-y-0');
+        } else {
+          backToTopBtn.classList.add('opacity-0', 'invisible', 'translate-y-4');
+          backToTopBtn.classList.remove('opacity-100', 'visible', 'translate-y-0');
+        }
+      });
+      
+      backToTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href !== '#') {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              const headerHeight = document.querySelector('header').offsetHeight;
+              const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;
+              
+              window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
+              });
+            }
+          }
+        });
+      });
+      
+      // Navigation active state on scroll
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 100;
+          if (pageYOffset >= sectionTop) {
+            current = section.getAttribute('id');
+          }
+        });
+        
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+          }
+        });
+      });
+      
+      // Card hover enhancement for touch devices
+      if ('ontouchstart' in window) {
+        document.querySelectorAll('.card').forEach(card => {
+          card.addEventListener('touchstart', function() {
+            this.style.transform = 'translateY(-4px)';
+          });
+          card.addEventListener('touchend', function() {
+            this.style.transform = '';
+          });
+        });
+      }
+      
+      // Lazy load images with fade-in
+      const images = document.querySelectorAll('img[loading="lazy"]');
+      if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const img = entry.target;
+              img.style.opacity = '0';
+              img.style.transition = 'opacity 0.4s ease';
+              
+              img.onload = function() {
+                img.style.opacity = '1';
+              };
+              
+              // Fallback if image is already cached
+              if (img.complete) {
+                img.style.opacity = '1';
+              }
+              
+              imageObserver.unobserve(img);
+            }
+          });
+        });
+        
+        images.forEach(img => imageObserver.observe(img));
+      }
+      
+      // Announcement auto-dismiss after 10 seconds (optional UX enhancement)
+      const announcement = document.querySelector('.announcement-pulse');
+      if (announcement && sessionStorage.getItem('announcementDismissed') !== 'true') {
+        setTimeout(() => {
+          announcement.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+          announcement.style.opacity = '0';
+          announcement.style.transform = 'translateY(-10px)';
+          setTimeout(() => {
+            announcement.style.display = 'none';
+          }, 300);
+          sessionStorage.setItem('announcementDismissed', 'true');
+        }, 10000);
+      }
+      
+      // Keyboard navigation enhancement
+      document.querySelectorAll('.btn, .nav-link, a[href]').forEach(el => {
+        el.addEventListener('focus', function() {
+          this.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+      
+      // Performance: Reduce animations for users who prefer reduced motion
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.style.scrollBehavior = 'auto';
+        document.querySelectorAll('*').forEach(el => {
+          el.style.transition = 'none';
+          el.style.animation = 'none';
+        });
+      }
+      
+      console.log('✅ BD-ITEC Homepage loaded successfully');
+    });
+  </script>
+  
+</body>
+</html>
